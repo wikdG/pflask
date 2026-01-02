@@ -1,10 +1,8 @@
-from flask import Blueprint, flash, g, redirect, render_template, request, url_for
+from flask import flash, g, redirect, render_template, request, url_for
 from werkzeug.exceptions import abort
-
-from flaskBlog.auth import login_required
 from flaskBlog.db import get_db
-
-bp = Blueprint('blog', __name__)
+from flaskBlog.blog import bp
+from flaskBlog.auth.routes import login_required
 
 
 @bp.route('/')

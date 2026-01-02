@@ -13,7 +13,7 @@ def create_app(test_config=None):
 
     if test_config is None:
         # load the instance config, if it exists, when not testing. Contains SECRET_KEY
-        # security note: silent=True avoids error if file does not exist
+        # silent=True avoids error if file does not exist
         app.config.from_pyfile('config.py', silent=True)
     else:
         # load the test config if passed in
@@ -31,12 +31,10 @@ def create_app(test_config=None):
     def hello():
         return 'Hello, World!'
     
-    from . import db, blog, auth 
-    ## modified the import
+    from . import db, auth, blog 
     db.init_app(app)
-    app.register_blueprint(blog.bp)
     app.register_blueprint(auth.bp)
+    app.register_blueprint(blog.bp)
     #app.add_url_rule('/', endpoint='index')
-    
 
     return app
