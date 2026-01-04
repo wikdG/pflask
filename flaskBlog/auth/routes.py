@@ -47,6 +47,10 @@ def login():
         password = request.form['password']
         db = get_db()
         error = None
+        
+        """
+        # Before getting the user, try MFA/2FA
+        """
         user = db.execute(
             'SELECT * FROM user WHERE username = ?', (username,)
         ).fetchone()
@@ -59,7 +63,7 @@ def login():
         if error is None:
             session.clear()
             session['user_id'] = user['id']
-            return redirect(url_for('index'))
+            return redirect(url_for('blog.index'))
         
         flash(error)
     
@@ -82,7 +86,7 @@ def load_logged_in_user():
 def logout():
     session.clear()
     
-    return redirect(url_for('index'))
+    return redirect(url_for('blog.index'))
 
 
 def login_required(view):
