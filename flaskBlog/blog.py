@@ -10,12 +10,17 @@ bp = Blueprint('blog', __name__)
 @bp.route('/')
 def index():
     db = get_db()
-    posts = db.execute(
+    query = request.args.get('q', '').strip()
+    sql = (
         'SELECT p.id, title, body, created, author_id, username'
         ' FROM post p JOIN user u ON p.author_id = u.id'
-        ' ORDER BY created DESC'
     )
-    return render_template('blog/index.html', posts=posts)
+    if query:
+        sql += ' WHERE instr(lower(title), lower(?)) > 0 OR instr(lower(body), lower(?)) > 0'
+        posts = db.execute(sql + ' ORDER BY created DESC', (query, query)).fetchall()
+    else:
+        posts = db.execute(sql + ' ORDER BY created DESC').fetchall()
+    return render_template('blog/index.html', posts=posts, query=query)
 
 
 @bp.route('/create', methods=('GET', 'POST'))

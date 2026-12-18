@@ -14,6 +14,27 @@ def test_index(client, auth):
     assert b'by test on 2018-07-12' in response.data
     assert b'test\nbody' in response.data
     assert b'href="/1/update"' in response.data
+
+
+def test_search_posts(app, client):
+    with app.app_context():
+        db = get_db()
+        db.execute(
+            'INSERT INTO post (title, body, author_id) VALUES (?, ?, ?)',
+            ('Second entry', 'A different topic', 2),
+        )
+        db.commit()
+
+    response = client.get('/?q=TEST%20TITLE')
+    assert b'test title' in response.data
+    assert b'Second entry' not in response.data
+
+    response = client.get('/?q=different')
+    assert b'Second entry' in response.data
+    assert b'test title' not in response.data
+
+    response = client.get('/?q=%27%20OR%201%3D1%20--')
+    assert b'No posts matched your search.' in response.data
     
     
 @pytest.mark.parametrize('path', (

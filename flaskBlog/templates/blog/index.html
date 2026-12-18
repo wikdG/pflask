@@ -8,6 +8,12 @@
 {% endblock %}
 
 {% block content %}
+  <form method="get" role="search">
+    <label for="q">Search posts</label>
+    <input id="q" name="q" value="{{ query }}" placeholder="Title or body">
+    <button type="submit">Search</button>
+    {% if query %}<a href="{{ url_for('blog.index') }}">Clear</a>{% endif %}
+  </form>
   {% for post in posts %}
     <article class="post">
       <header>
@@ -25,4 +31,7 @@
       <hr>
     {% endif %}
   {% endfor %}
+  {% if not posts %}
+    <p>{% if query %}No posts matched your search.{% else %}No posts yet.{% endif %}</p>
+  {% endif %}
 {% endblock %}
