@@ -9,7 +9,7 @@ Windows PowerShell:
 ~~~powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-py -m pip install -r requirements-dev.txt
+py -m pip install -r requirements.txt
 py -m flask --app flaskBlog init-db
 py -m flask --app flaskBlog run
 ~~~
